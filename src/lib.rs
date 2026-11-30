@@ -86,4 +86,76 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(AltairError::InvalidEncoding(_))));
     }
+
+    #[test]
+    fn test_encoding_valid() {
+        // Arrange / Act
+        let encoding = AltairEncoding::new("field", "channel", "quantitative").unwrap();
+        // Assert
+        assert_eq!(encoding.field, "field");
+        assert_eq!(encoding.channel, "channel");
+        assert_eq!(encoding.data_type, "quantitative");
+    }
+
+    #[test]
+    fn test_chart_new() {
+        // Arrange / Act
+        let chart = AltairChart::new("c1", "Test Chart", MarkType::Point, "data.csv");
+        // Assert
+        assert_eq!(chart.id, "c1");
+        assert_eq!(chart.title, "Test Chart");
+        assert_eq!(chart.mark, MarkType::Point);
+        assert_eq!(chart.data_url, "data.csv");
+        assert!(chart.encodings.is_empty());
+    }
+
+    #[test]
+    fn test_add_multiple_encodings() {
+        // Arrange
+        let mut chart = AltairChart::new("c1", "Chart", MarkType::Bar, "data.csv");
+        // Act
+        chart.add_encoding(AltairEncoding::new("x", "x", "quantitative").unwrap());
+        chart.add_encoding(AltairEncoding::new("y", "y", "quantitative").unwrap());
+        chart.add_encoding(AltairEncoding::new("color", "color", "nominal").unwrap());
+        // Assert
+        assert_eq!(chart.encodings.len(), 3);
+    }
+
+    #[test]
+    fn test_filter_by_multiple_marks() {
+        // Arrange
+        let mut mgr = AltairManager::new();
+        mgr.add_chart(AltairChart::new("c1", "Bar 1", MarkType::Bar, "d1.csv"));
+        mgr.add_chart(AltairChart::new("c2", "Line 1", MarkType::Line, "d2.csv"));
+        mgr.add_chart(AltairChart::new("c3", "Bar 2", MarkType::Bar, "d3.csv"));
+        // Act
+        let bars = mgr.filter_by_mark(&MarkType::Bar);
+        let lines = mgr.filter_by_mark(&MarkType::Line);
+        // Assert
+        assert_eq!(bars.len(), 2);
+        assert_eq!(lines.len(), 1);
+    }
+
+    #[test]
+    fn test_mark_type_values() {
+        // Arrange / Act
+        let marks = vec![
+            MarkType::Bar,
+            MarkType::Line,
+            MarkType::Point,
+            MarkType::Area,
+            MarkType::Text,
+            MarkType::Rect,
+        ];
+        // Assert
+        assert_eq!(marks.len(), 6);
+    }
+
+    #[test]
+    fn test_manager_default() {
+        // Arrange / Act
+        let mgr = AltairManager::default();
+        // Assert
+        assert!(mgr.get_chart("nonexistent").is_err());
+    }
 }
