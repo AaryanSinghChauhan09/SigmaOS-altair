@@ -1,6 +1,6 @@
 ---
 name: sigmaos-altair-maintenance
-description: Maintain SigmaOS-altair (system): Altair declarative chart specification management for SigmaOS
+description: "Maintain SigmaOS-altair (system): Altair declarative chart specification management for SigmaOS"
 ---
 
 # SigmaOS-altair Maintenance & Parity Skill
