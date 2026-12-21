@@ -3,3 +3,6 @@ name = "SigmaOS-altair"
 version = "0.1.0"
 category = "eda"
 description = "Altair declarative chart specification management for SigmaOS"
+
+[maturity]
+status = "implemented"
