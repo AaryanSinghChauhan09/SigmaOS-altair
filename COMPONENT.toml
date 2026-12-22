@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "eda"
 description = "Altair declarative chart specification management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-altair"]
+depends_on = []
+
 [maturity]
 status = "implemented"

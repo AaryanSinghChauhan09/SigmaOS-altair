@@ -6,7 +6,7 @@ Altair declarative chart specification management for SigmaOS
 
 SigmaOS-altair is a SigmaOS component. **Category:** eda
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-altair`
 
 **Depends on:** (none)
 
