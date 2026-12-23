@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-altair"
 version = "0.1.0"
-category = "eda"
+category = "Data Engineering"
 description = "Altair declarative chart specification management for SigmaOS"
 language = "rust"
 license = "GPL-3.0-or-later"
