@@ -1,9 +1,9 @@
 # SigmaOS-altair
 
 - **Description:** Altair declarative chart specification management for SigmaOS
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~300 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-altair`
 
 ## CLI
