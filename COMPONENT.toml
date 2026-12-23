@@ -9,4 +9,4 @@ provides = ["sigmaos-altair"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
